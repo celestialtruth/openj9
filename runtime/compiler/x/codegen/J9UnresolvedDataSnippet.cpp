@@ -233,9 +233,8 @@ uint8_t *J9::X86::UnresolvedDataSnippet::emitUnresolvedInstructionDescriptor(uin
 
     TR_ASSERT(instructionLength != 0, "getDataReferenceInstruction()->getBinaryLength() should not be zero");
 
-    const int32_t maxLen = 15;
-    TR_ASSERT(instructionLength <= maxLen, "Instruction length (%d) must fit in descriptor", instructionLength);
-    TR_ASSERT(dataReferenceOffset <= maxLen, "Data reference offset (%d) must fit in descriptor", dataReferenceOffset);
+    TR_ASSERT(instructionLength <= 15, "Instruction length (%d) must fit in descriptor", instructionLength);
+    TR_ASSERT(dataReferenceOffset <= 15, "Data reference offset (%d) must fit in descriptor", dataReferenceOffset);
 
     *cursor++ = (uint8_t)((instructionLength << 4) | dataReferenceOffset);
 
