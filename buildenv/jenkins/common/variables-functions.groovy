@@ -1206,18 +1206,11 @@ def set_user_credentials() {
 }
 
 /*
- * Converts from SSH to HTTPS protocol the public Git repository URL and from
- * HTTPS to SSH the private repositories.
+ * Converts from SSH to HTTPS protocol.
  */
 def convert_url(value) {
-    if ((value && value.contains('git@')) && !USER_CREDENTIALS_ID) {
-        // external repos, no credentials, use HTTPS protocol
+    if (value && value.contains('git@')) {
         return value.replace(':', '/').replace('git@', 'https://')
-    }
-
-    if ((value && value.startsWith('https://')) && USER_CREDENTIALS_ID) {
-        // private repos, have credentials, use SSH protocol
-        return value.replace('https://', 'git@').replaceFirst('/', ':')
     }
 
     return value
